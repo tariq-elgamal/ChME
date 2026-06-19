@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 9 Final Revision | Al-Faisaliya Private Schools</title>
+<style>
+  :root{
+    --math-grad: linear-gradient(135deg,#6dd5ed,#2193b0);
+    --chem-grad: linear-gradient(135deg,#a8e063,#56ab2f);
+    --eng-grad: linear-gradient(135deg,#f7971e,#ffd200);
+    --pink: #ff6fb5;
+    --purple: #8a6fff;
+    --bg: #f4f9ff;
+    --card-bg: #ffffff;
+    --text-dark:#1f2937;
+    --text-soft:#5b6472;
+    --shadow: 0 10px 30px rgba(31,41,55,0.08);
+    --shadow-hover: 0 18px 40px rgba(31,41,55,0.16);
+    --radius: 22px;
+    --correct:#2ecc71;
+    --wrong:#ff5d6c;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #e3f6ff 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #fff0fa 0%, transparent 40%),
+      radial-gradient(circle at 30% 90%, #f0fff4 0%, transparent 45%),
+      var(--bg);
+    color:var(--text-dark);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* ---------- floating background shapes ---------- */
+  .bg-shape{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.35;
+    z-index:0;
+    animation:float 10s ease-in-out infinite;
+  }
+  .bg-shape.s1{width:120px;height:120px;background:#ffd9ec;top:8%;left:4%;animation-duration:12s;}
+  .bg-shape.s2{width:80px;height:80px;background:#c9f5d9;top:65%;left:88%;animation-duration:9s;animation-delay:1s;}
+  .bg-shape.s3{width:60px;height:60px;background:#cfe8ff;top:80%;left:10%;animation-duration:11s;animation-delay:2s;}
+  .bg-shape.s4{width:100px;height:100px;background:#fff3c4;top:15%;left:85%;animation-duration:13s;animation-delay:0.5s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) translateX(0) scale(1);}
+    50%{transform:translateY(-30px) translateX(15px) scale(1.08);}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 18px 80px;}
+
+  /* ---------- header ---------- */
+  header.site-header{
+    text-align:center;
+    padding:18px 10px 30px;
+    animation:dropIn 0.7s ease;
+  }
+  @keyframes dropIn{
+    from{opacity:0;transform:translateY(-25px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .school-name{
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--purple);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .site-title{
+    font-size:clamp(28px,5vw,44px);
+    font-weight:800;
+    margin:4px 0 8px;
+    background:linear-gradient(90deg,#2193b0,#8a6fff,#ff6fb5);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shine 5s linear infinite;
+  }
+  @keyframes shine{
+    to{background-position:200% center;}
+  }
+  .site-sub{
+    color:var(--text-soft);
+    font-size:16px;
+  }
+  .emoji-row{font-size:26px;margin-top:10px;letter-spacing:8px;}
+  .emoji-row span{display:inline-block;animation:bounce 2s ease-in-out infinite;}
+  .emoji-row span:nth-child(2){animation-delay:0.2s;}
+  .emoji-row span:nth-child(3){animation-delay:0.4s;}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+
+  /* ---------- home / subject cards ---------- */
+  #home{animation:fadeIn 0.6s ease;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:26px;
+    margin-top:30px;
+  }
+  .card{
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    padding:30px 24px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+    border:3px solid transparent;
+    text-align:center;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:0.08;
+    z-index:0;
+  }
+  .card.math::before{background:var(--math-grad);}
+  .card.chem::before{background:var(--chem-grad);}
+  .card.eng::before{background:var(--eng-grad);}
+  .card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:var(--shadow-hover);
+  }
+  .card.math:hover{border-color:#2193b0;}
+  .card.chem:hover{border-color:#56ab2f;}
+  .card.eng:hover{border-color:#ffae00;}
+
+  .card-icon{
+    font-size:54px;
+    display:block;
+    margin-bottom:14px;
+    position:relative;
+    z-index:1;
+    animation:wiggle 4s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-6deg);}
+    75%{transform:rotate(6deg);}
+  }
+  .card-title{font-size:22px;font-weight:800;margin:0 0 6px;position:relative;z-index:1;}
+  .card-desc{font-size:14px;color:var(--text-soft);margin:0 0 18px;position:relative;z-index:1;}
+  .card-meta{
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:30px;
+    position:relative;
+    z-index:1;
+  }
+  .card.math .card-meta{background:var(--math-grad);}
+  .card.chem .card-meta{background:var(--chem-grad);}
+  .card.eng .card-meta{background:var(--eng-grad);}
+
+  .progress-mini{
+    margin-top:14px;
+    height:8px;
+    border-radius:10px;
+    background:#eef2f7;
+    overflow:hidden;
+    position:relative;
+    z-index:1;
+  }
+  .progress-mini-fill{height:100%;width:0%;border-radius:10px;transition:width .6s ease;}
+  .card.math .progress-mini-fill{background:var(--math-grad);}
+  .card.chem .progress-mini-fill{background:var(--chem-grad);}
+  .card.eng .progress-mini-fill{background:var(--eng-grad);}
+
+  /* ---------- subject pages ---------- */
+  .subject-page{display:none;animation:fadeIn .5s ease;}
+  .subject-page.active{display:block;}
+
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:#fff;
+    border:2px solid #e3e8f0;
+    color:var(--text-dark);
+    font-weight:700;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:14px;
+    margin-bottom:18px;
+    transition:all .25s ease;
+  }
+  .back-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple);transform:translateX(-4px);}
+
+  .subject-banner{
+    border-radius:var(--radius);
+    padding:26px 28px;
+    color:#fff;
+    margin-bottom:24px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .subject-banner.math{background:var(--math-grad);}
+  .subject-banner.chem{background:var(--chem-grad);}
+  .subject-banner.eng{background:var(--eng-grad);}
+  .subject-banner h2{margin:0 0 6px;font-size:26px;}
+  .subject-banner p{margin:0;opacity:0.95;font-size:14px;}
+
+  .section-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .section-tab{
+    background:#fff;
+    border:2px solid #e3e8f0;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    color:var(--text-soft);
+    transition:all .25s ease;
+  }
+  .section-tab.active{color:#fff;border-color:transparent;}
+  .subject-page[data-subj="math"] .section-tab.active{background:var(--math-grad);}
+  .subject-page[data-subj="chem"] .section-tab.active{background:var(--chem-grad);}
+  .subject-page[data-subj="eng"] .section-tab.active{background:var(--eng-grad);}
+  .section-tab:hover{transform:translateY(-2px);}
+
+  .quiz-block{display:none;}
+  .quiz-block.active{display:block;animation:fadeIn .4s ease;}
+
+  .progress-bar-wrap{
+    background:#eef2f7;
+    border-radius:30px;
+    height:14px;
+    overflow:hidden;
+    margin-bottom:24px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .progress-bar-fill{
+    height:100%;
+    width:0%;
+    border-radius:30px;
+    transition:width .5s ease;
+    position:relative;
+  }
+  .subject-page[data-subj="math"] .progress-bar-fill{background:var(--math-grad);}
+  .subject-page[data-subj="chem"] .progress-bar-fill{background:var(--chem-grad);}
+  .subject-page[data-subj="eng"] .progress-bar-fill{background:var(--eng-grad);}
+
+  .score-pill{
+    display:inline-block;
+    background:#fff;
+    border-radius:30px;
+    padding:8px 18px;
+    font-weight:800;
+    font-size:14px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+  }
+
+  /* question card */
+  .q-card{
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    padding:26px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+    animation:slideUp .45s ease;
+    border:2px solid #eef2f7;
+  }
+  @keyframes slideUp{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .q-num{
+    font-size:12px;
+    font-weight:800;
+    color:#fff;
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:20px;
+    margin-bottom:12px;
+  }
+  .subject-page[data-subj="math"] .q-num{background:var(--math-grad);}
+  .subject-page[data-subj="chem"] .q-num{background:var(--chem-grad);}
+  .subject-page[data-subj="eng"] .q-num{background:var(--eng-grad);}
+  .q-text{font-size:17px;font-weight:700;margin:0 0 16px;line-height:1.5;}
+
+  .opt-list{display:grid;gap:10px;}
+  .opt{
+    border:2px solid #e3e8f0;
+    background:#fafcff;
+    border-radius:14px;
+    padding:12px 16px;
+    cursor:pointer;
+    font-size:15px;
+    transition:all .2s ease;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .opt:hover{border-color:var(--purple);transform:translateX(4px);background:#f5f2ff;}
+  .opt.selected{border-color:var(--purple);background:#f0ecff;font-weight:700;}
+  .opt.correct{
+    border-color:var(--correct)!important;
+    background:#e9fbf0!important;
+    font-weight:700;
+    animation:pop .4s ease;
+  }
+  .opt.wrong{
+    border-color:var(--wrong)!important;
+    background:#ffeef0!important;
+    font-weight:700;
+    animation:shake .4s ease;
+  }
+  @keyframes pop{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.04);}
+    100%{transform:scale(1);}
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+  }
+  .opt-letter{
+    width:26px;height:26px;border-radius:50%;
+    background:#e3e8f0;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:800;flex-shrink:0;
+    color:var(--text-soft);
+  }
+  .opt.selected .opt-letter,.opt.correct .opt-letter{background:var(--purple);color:#fff;}
+  .opt.correct .opt-letter{background:var(--correct);}
+  .opt.wrong .opt-letter{background:var(--wrong);color:#fff;}
+
+  /* true/false */
+  .tf-row{display:flex;gap:14px;}
+  .tf-btn{
+    flex:1;
+    text-align:center;
+    padding:14px;
+    border-radius:14px;
+    border:2px solid #e3e8f0;
+    background:#fafcff;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .tf-btn:hover{transform:translateY(-3px);border-color:var(--purple);}
+  .tf-btn.correct{background:#e9fbf0;border-color:var(--correct);color:#1c8a4a;}
+  .tf-btn.wrong{background:#ffeef0;border-color:var(--wrong);color:#c43a47;}
+
+  /* matching */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .match-item{
+    border:2px solid #e3e8f0;
+    background:#fafcff;
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:14px;
+    cursor:pointer;
+    transition:all .2s ease;
+    text-align:center;
+    font-weight:600;
+  }
+  .match-item:hover{border-color:var(--purple);transform:scale(1.03);}
+  .match-item.picked{border-color:var(--purple);background:#f0ecff;}
+  .match-item.matched-correct{border-color:var(--correct);background:#e9fbf0;color:#1c8a4a;}
+  .match-item.matched-wrong{border-color:var(--wrong);background:#ffeef0;}
+
+  .explain{
+    margin-top:14px;
+    padding:12px 16px;
+    border-radius:12px;
+    background:#fff8e6;
+    border-left:4px solid #ffc94d;
+    font-size:13.5px;
+    color:#6b5900;
+    display:none;
+  }
+  .explain.show{display:block;animation:fadeIn .4s ease;}
+
+  .nav-buttons{display:flex;justify-content:space-between;gap:12px;margin-top:24px;}
+  .nav-btn{
+    flex:1;
+    padding:14px;
+    border-radius:14px;
+    border:none;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    color:#fff;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .nav-btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .nav-btn:not(:disabled):hover{transform:translateY(-3px);}
+  .subject-page[data-subj="math"] .nav-btn{background:var(--math-grad);}
+  .subject-page[data-subj="chem"] .nav-btn{background:var(--chem-grad);}
+  .subject-page[data-subj="eng"] .nav-btn{background:var(--eng-grad);}
+
+  /* results screen */
+  .result-card{
+    text-align:center;
+    background:#fff;
+    border-radius:var(--radius);
+    padding:46px 26px;
+    box-shadow:var(--shadow);
+    animation:popIn .6s ease;
+  }
+  @keyframes popIn{
+    0%{opacity:0;transform:scale(0.85);}
+    100%{opacity:1;transform:scale(1);}
+  }
+  .result-emoji{font-size:64px;margin-bottom:10px;animation:bounce 1.6s ease-in-out infinite;}
+  .result-score{font-size:42px;font-weight:900;margin:6px 0;}
+  .result-msg{color:var(--text-soft);font-size:15px;margin-bottom:24px;}
+  .retry-btn{
+    border:none;color:#fff;font-weight:800;font-size:15px;
+    padding:14px 30px;border-radius:30px;cursor:pointer;
+    background:linear-gradient(90deg,#8a6fff,#ff6fb5);
+    transition:transform .2s ease;
+  }
+  .retry-btn:hover{transform:scale(1.06);}
+
+  /* confetti */
+  .confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;height:10px;
+    border-radius:2px;
+    z-index:999;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);opacity:0.3;}
+  }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    color:var(--text-soft);
+    font-size:13px;
+    padding-bottom:10px;
+  }
+
+  @media(max-width:560px){
+    .match-grid{grid-template-columns:1fr;}
+    .tf-row{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-shape s1"></div>
+<div class="bg-shape s2"></div>
+<div class="bg-shape s3"></div>
+<div class="bg-shape s4"></div>
+
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="school-name">Al-Faisaliya Private Schools · Jeddah · International Track</div>
+    <h1 class="site-title">Grade 9 Final Revision Hub</h1>
+    <p class="site-sub">Term 2 · Math · Chemistry · English — practice, get instant feedback, and track your progress!</p>
+    <div class="emoji-row"><span>📐</span><span>🧪</span><span>📚</span></div>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <div id="home">
+    <div class="cards">
+      <div class="card math" onclick="openSubject('math')">
+        <span class="card-icon">📐</span>
+        <h3 class="card-title">Mathematics</h3>
+        <p class="card-desc">Systems of Equations, Inequalities &amp; Exponents/Radicals</p>
+        <span class="card-meta">52 Questions</span>
+        <div class="progress-mini"><div class="progress-mini-fill" id="mini-math"></div></div>
+      </div>
+      <div class="card chem" onclick="openSubject('chem')">
+        <span class="card-icon">🧪</span>
+        <h3 class="card-title">Chemistry</h3>
+        <p class="card-desc">Redox Reactions, Electrochemistry &amp; Organic Compounds</p>
+        <span class="card-meta">50 Questions</span>
+        <div class="progress-mini"><div class="progress-mini-fill" id="mini-chem"></div></div>
+      </div>
+      <div class="card eng" onclick="openSubject('eng')">
+        <span class="card-icon">📚</span>
+        <h3 class="card-title">English Language Arts</h3>
+        <p class="card-desc">Literature, Grammar &amp; Reading Comprehension</p>
+        <span class="card-meta">49 Questions</span>
+        <div class="progress-mini"><div class="progress-mini-fill" id="mini-eng"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MATH ================= -->
+  <div class="subject-page" data-subj="math" id="page-math">
+    <button class="back-btn" onclick="goHome()">⟵ Back to Subjects</button>
+    <div class="subject-banner math">
+      <h2>📐 Mathematics — Term 2</h2>
+      <p>Systems of Equations &amp; Inequalities · Exponents &amp; Radicals</p>
+    </div>
+    <div class="section-tabs">
+      <div class="section-tab active" data-target="math-mcq">Multiple Choice</div>
+      <div class="section-tab" data-target="math-tf">True / False</div>
+      <div class="section-tab" data-target="math-match">Matching</div>
+    </div>
+
+    <div class="quiz-block active" id="math-mcq"></div>
+    <div class="quiz-block" id="math-tf"></div>
+    <div class="quiz-block" id="math-match"></div>
+  </div>
+
+  <!-- ================= CHEMISTRY ================= -->
+  <div class="subject-page" data-subj="chem" id="page-chem">
+    <button class="back-btn" onclick="goHome()">⟵ Back to Subjects</button>
+    <div class="subject-banner chem">
+      <h2>🧪 Chemistry — Term 2</h2>
+      <p>Redox &amp; Electrochemistry · Organic Compounds</p>
+    </div>
+    <div class="section-tabs">
+      <div class="section-tab active" data-target="chem-mcq">Multiple Choice</div>
+      <div class="section-tab" data-target="chem-tf">True / False</div>
+      <div class="section-tab" data-target="chem-match">Matching</div>
+    </div>
+
+    <div class="quiz-block active" id="chem-mcq"></div>
+    <div class="quiz-block" id="chem-tf"></div>
+    <div class="quiz-block" id="chem-match"></div>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <div class="subject-page" data-subj="eng" id="page-eng">
+    <button class="back-btn" onclick="goHome()">⟵ Back to Subjects</button>
+    <div class="subject-banner eng">
+      <h2>📚 English Language Arts — Term 2</h2>
+      <p>Literature Comprehension · Grammar Practice</p>
+    </div>
+    <div class="section-tabs">
+      <div class="section-tab active" data-target="eng-mcq">Multiple Choice</div>
+      <div class="section-tab" data-target="eng-tf">True / False</div>
+      <div class="section-tab" data-target="eng-grammar">Grammar Fill-In</div>
+    </div>
+
+    <div class="quiz-block active" id="eng-mcq"></div>
+    <div class="quiz-block" id="eng-tf"></div>
+    <div class="quiz-block" id="eng-grammar"></div>
+  </div>
+
+  <footer>✦ Best Wishes from Al-Faisaliya Private Schools — Math, Science &amp; English Departments ✦</footer>
+</div>
+
+<script>
+/* ===================================================================
+   DATA
+=================================================================== */
+
+const MATH_MCQ = [
+{q:"What is the solution to the system: y = 2x + 1 and y = −x + 7?",o:["(2, 5)","(3, 7)","(1, 3)","(0, 1)"],a:0,e:"Set 2x+1 = −x+7 → 3x=6 → x=2, y=5."},
+{q:"Which graph best represents a system of equations with NO solution?",o:["Two intersecting lines","Two parallel lines","Two identical lines","A line and a curve"],a:1,e:"Parallel lines never meet, so the system has no solution."},
+{q:"A system of equations has infinitely many solutions. What must be true?",o:["The lines are parallel","The lines intersect at one point","The equations represent the same line","The lines are perpendicular"],a:2,e:"Identical lines share every point, giving infinitely many solutions."},
+{q:"Solve by substitution: x = 3y and 2x + y = 21",o:["x = 9, y = 3","x = 6, y = 2","x = 3, y = 9","x = 12, y = 4"],a:0,e:"Sub x=3y: 2(3y)+y=7y=21 → y=3, x=9."},
+{q:"Solve by substitution: y = x − 4 and x + y = 10",o:["x = 6, y = 2","x = 7, y = 3","x = 5, y = 1","x = 8, y = 4"],a:1,e:"Sub y=x−4: x+(x−4)=10 → 2x=14 → x=7, y=3."},
+{q:"Which step comes FIRST when solving a system by elimination?",o:["Graph both equations","Substitute one variable","Line up equations and add/subtract to cancel a variable","Divide both sides by the coefficient"],a:2,e:"Elimination starts by aligning like terms so one variable cancels."},
+{q:"Solve by elimination: 3x + 2y = 16 and 3x − 2y = 8",o:["x = 4, y = 2","x = 3, y = 2","x = 2, y = 5","x = 6, y = −1"],a:0,e:"Add: 6x=24→x=4. Sub back: 12+2y=16→y=2."},
+{q:"Solve by elimination: 4x + y = 11 and 2x − y = 1",o:["x = 2, y = 3","x = 3, y = −1","x = 1, y = 7","x = 4, y = −5"],a:0,e:"Add: 6x=12→x=2. Sub: 4(2)+y=11→y=3."},
+{q:"When should you multiply one equation before eliminating?",o:["When coefficients match","When the equations are identical","When coefficients of a variable are not equal or opposite","When both variables cancel"],a:2,e:"Multiply to make one variable's coefficients equal/opposite so it cancels."},
+{q:"Two lines: y = 3x − 2 and y = 3x + 5. How many solutions?",o:["One","Two","Infinitely many","No solution"],a:3,e:"Same slope, different y-intercepts → parallel lines → no solution."},
+{q:"Solve by elimination with multiplication: 2x + 3y = 12 and 4x − y = 5",o:["x = 3, y = 2","x = 2, y = 8/3","x = 27/14, y = 19/7","x = 1, y = 4"],a:2,e:"Multiply eq2 by 3: 12x−3y=15. Add to eq1: 14x=27→x=27/14; y=19/7."},
+{q:"Which ordered pair solves: x − y = 1 and x + y = 9?",o:["(4, 3)","(5, 4)","(6, 5)","(3, 2)"],a:1,e:"Add: 2x=10→x=5; y=4. Check: 5−4=1 ✔, 5+4=9 ✔."},
+{q:"Lines cross at (−2, 4). The solution is:",o:["x = 4, y = −2","x = −2, y = 4","x = 2, y = −4","No solution"],a:1,e:"The intersection point (−2, 4) directly gives x=−2, y=4."},
+{q:"The system {2x + y = 8 ; 4x + 2y = 16} has:",o:["No solution","Exactly one solution","Infinitely many solutions","Exactly two solutions"],a:2,e:"Eq2 = 2×Eq1 — they are the same line, so infinitely many solutions."},
+{q:"Pens cost $2, notebooks $5. Maria buys 8 items for $25. How many pens?",o:["3","4","5","6"],a:2,e:"p+n=8 and 2p+5n=25. Solve: n=3, p=5."},
+{q:"Which inequality represents 'y is at least 3 more than x'?",o:["y ≤ x + 3","y ≥ x + 3","y > x − 3","y < x + 3"],a:1,e:"'At least 3 more' means y ≥ x + 3."},
+{q:"The solution to a system of inequalities is the region where:",o:["Only the first is true","Only the second is true","Both shaded regions overlap","Neither region is shaded"],a:2,e:"Solutions must satisfy BOTH inequalities — the overlap of both shaded regions."},
+{q:"Which point solves: y > 2x and y < x + 4?",o:["(3, 5)","(1, 3)","(0, 0)","(2, 2)"],a:1,e:"(1,3): 3>2(1)=2 ✔ and 3<1+4=5 ✔."},
+{q:"A boundary line is dashed when:",o:["The inequality includes = (≥ or ≤)","The inequality is strict (> or <)","The line is vertical","The slope is negative"],a:1,e:"Strict inequalities (< or >) use a dashed line — boundary NOT included."},
+{q:"System describing the region above y = x and below y = 4:",o:["y < x and y > 4","y > x and y < 4","y ≥ x and y ≤ 4","y ≤ x and y ≥ 4"],a:1,e:"'Above y=x' → y>x; 'below y=4' → y<4."},
+{q:"Simplify: x⁵ × x⁴",o:["x²⁰","x⁹","x¹","2x⁹"],a:1,e:"Product rule: add exponents → x^(5+4) = x⁹."},
+{q:"Simplify: a⁷ ÷ a³ (a ≠ 0)",o:["a²¹","a¹⁰","a⁴","a³"],a:2,e:"Quotient rule: subtract exponents → a^(7−3) = a⁴."},
+{q:"What is the value of 5⁰?",o:["0","5","1","Undefined"],a:2,e:"Any non-zero base raised to 0 equals 1."},
+{q:"Simplify: (x³)⁵",o:["x⁸","x¹⁵","x³⁵","x²"],a:1,e:"Power rule: multiply exponents → x^(3×5) = x¹⁵."},
+{q:"Simplify: (3x²)⁴",o:["12x⁸","81x⁸","81x⁶","12x⁶"],a:1,e:"3⁴=81; (x²)⁴=x⁸ → 81x⁸."},
+{q:"Which expression equals (2a³b²)³?",o:["6a⁹b⁶","8a⁹b⁶","8a⁶b⁵","6a⁶b⁶"],a:1,e:"2³=8; (a³)³=a⁹; (b²)³=b⁶ → 8a⁹b⁶."},
+{q:"Simplify: x⁻³ (x ≠ 0)",o:["−3x","x³","1/x³","−x³"],a:2,e:"Negative exponent means reciprocal: x⁻³ = 1/x³."},
+{q:"Write 4⁻² as a positive exponent expression:",o:["16","−16","1/16","1/8"],a:2,e:"4⁻² = 1/4² = 1/16."},
+{q:"Which is in correct scientific notation?",o:["34.5 × 10²","0.45 × 10⁵","3.6 × 10⁻⁴","16 × 10³"],a:2,e:"Scientific notation requires 1 ≤ |coefficient| < 10. Only 3.6×10⁻⁴ qualifies."},
+{q:"Convert 0.0000072 to scientific notation:",o:["7.2 × 10⁻⁵","7.2 × 10⁵","7.2 × 10⁻⁶","72 × 10⁻⁶"],a:2,e:"Move decimal 6 places right → 7.2 × 10⁻⁶."},
+{q:"Simplify: (5 × 10⁶) × (3 × 10²)",o:["15 × 10⁸","1.5 × 10⁹","8 × 10⁸","15 × 10¹²"],a:1,e:"5×3=15; 10⁶×10²=10⁸ → 15×10⁸ = 1.5×10⁹ in proper notation."},
+{q:"Simplify: (9 × 10⁸) ÷ (3 × 10⁵)",o:["3 × 10³","6 × 10³","3 × 10¹³","6 × 10¹³"],a:0,e:"9÷3=3; 10⁸÷10⁵=10³ → 3 × 10³."},
+{q:"Which equals 27^(1/3)?",o:["9","3","6","81"],a:1,e:"27^(1/3) = ∛27 = 3 (because 3³=27)."},
+{q:"Simplify: 16^(3/4)",o:["8","12","4","64"],a:0,e:"16^(1/4)=2; 2³=8. So 16^(3/4)=8."},
+{q:"Simplify: √72",o:["8√9","6√2","9√8","36√2"],a:1,e:"72=36×2 → √72=6√2."},
+{q:"Simplify: √50 + √8",o:["7√2","√58","8√2","5√2 + 4√2"],a:0,e:"√50=5√2; √8=2√2 → 5√2+2√2=7√2."},
+{q:"Multiply: √3 × √12",o:["√36 = 6","3√4","2√9","4√3"],a:0,e:"√3×√12=√36=6."},
+{q:"Simplify: √(x⁸)",o:["x⁴","x¹⁶","x⁶","4x²"],a:0,e:"√(x⁸)=x^(8÷2)=x⁴."},
+{q:"Which is equivalent to ∛(x⁶)?",o:["x²","x³","x⁹","x¹⁸"],a:0,e:"∛(x⁶)=x^(6÷3)=x²."},
+{q:"Simplify: (√5)²",o:["25","10","5","√10"],a:2,e:"(√5)²=5 by definition of square root."}
+];
+
+const MATH_TF = [
+{s:"A system of two parallel lines has infinitely many solutions.",a:false,e:"Parallel lines never intersect → NO solution, not infinitely many."},
+{s:"The substitution method can be used to solve any system of linear equations.",a:true,e:"Substitution works for any linear system; it may be tedious but always applies."},
+{s:"If two equations in a system are identical, the system has no solution.",a:false,e:"Identical equations represent the same line → infinitely many solutions."},
+{s:"x⁻⁴ = −x⁴ for all values of x ≠ 0",a:false,e:"x⁻⁴ = 1/x⁴, which is positive; −x⁴ is negative. They are NOT equal."},
+{s:"Any non-zero number raised to the power of zero equals 1.",a:true,e:"Zero-exponent rule: a⁰ = 1 for any a ≠ 0."}
+];
+
+const MATH_MATCH = [
+{l:"x⁰ (x ≠ 0)",r:"1",e:"Any non-zero base to the power 0 = 1."},
+{l:"√49",r:"7",e:"√49 = 7 because 7² = 49."},
+{l:"x⁻² (x ≠ 0)",r:"1/x²",e:"Negative exponent → reciprocal: x⁻² = 1/x²."},
+{l:"27^(1/3)",r:"3",e:"∛27 = 3 because 3³ = 27."},
+{l:"Simplify √75",r:"5√3",e:"75 = 25×3 → √75 = 5√3."},
+{l:"Product rule for exponents",r:"xᵃ × xᵇ = xᵃ⁺ᵇ",e:"When multiplying same base, add the exponents."},
+{l:"Same line system",r:"Infinitely many solutions",e:"Same line → every point satisfies both → ∞ solutions."}
+];
+
+const CHEM_MCQ = [
+{q:"What happens to an atom that is oxidized?",o:["It gains electrons","It loses electrons","It gains protons","It loses neutrons"],a:1,e:"Oxidation is the loss of electrons."},
+{q:"What happens to an atom that is reduced?",o:["It loses electrons","It gains protons","It gains electrons","It loses protons"],a:2,e:"Reduction is the gain of electrons."},
+{q:"In a redox reaction, the reducing agent is the substance that:",o:["Gains electrons","Loses electrons","Gains protons","Does not change"],a:1,e:"The reducing agent loses electrons (and gets oxidized)."},
+{q:"Oxidation and reduction always occur:",o:["Separately in different reactions","Together in the same reaction","Only in acidic solutions","Only with metals"],a:1,e:"Redox reactions always involve both oxidation and reduction together."},
+{q:"The oxidation number of a pure element is always:",o:["+1","−1","0","+2"],a:2,e:"A pure, uncombined element has an oxidation number of 0."},
+{q:"A voltaic cell converts:",o:["Electrical energy into chemical energy","Chemical energy into electrical energy","Heat energy into light","Nuclear energy into heat"],a:1,e:"Voltaic cells convert chemical energy into electrical energy spontaneously."},
+{q:"In a voltaic cell, oxidation occurs at the:",o:["Cathode","Anode","Salt bridge","Electrolyte"],a:1,e:"Oxidation occurs at the anode."},
+{q:"In a voltaic cell, reduction occurs at the:",o:["Anode","Salt bridge","Cathode","Membrane"],a:2,e:"Reduction occurs at the cathode."},
+{q:"Electrolysis uses __________ to drive a non-spontaneous chemical reaction.",o:["Heat","Electrical energy","Light energy","Chemical energy"],a:1,e:"Electrolysis uses electrical energy to force a non-spontaneous reaction."},
+{q:"Which of the following best describes a battery?",o:["A single voltaic cell","Two or more voltaic cells connected together","A device that uses electrolysis","A type of fuel cell"],a:1,e:"A battery is two or more voltaic cells connected together."},
+{q:"Hydrocarbons are compounds made of only:",o:["Carbon and oxygen","Carbon and nitrogen","Carbon and hydrogen","Carbon and sulfur"],a:2,e:"Hydrocarbons contain only carbon and hydrogen."},
+{q:"Alkanes are hydrocarbons that contain only:",o:["Double bonds","Triple bonds","Single bonds","Aromatic rings"],a:2,e:"Alkanes are saturated hydrocarbons with only single bonds."},
+{q:"Alkenes differ from alkanes because they contain at least one:",o:["Triple bond","Double bond","Single bond","Ionic bond"],a:1,e:"Alkenes have at least one carbon-carbon double bond."},
+{q:"Alkynes are characterized by having at least one:",o:["Single bond","Double bond","Triple bond","Benzene ring"],a:2,e:"Alkynes have at least one triple bond."},
+{q:"Hydrocarbon isomers are compounds that have the same molecular formula but different:",o:["Numbers of carbon atoms","Structural arrangements","Types of elements","Molecular weights"],a:1,e:"Isomers share a molecular formula but differ in structural arrangement."},
+{q:"Aromatic hydrocarbons are based on the structure of:",o:["Methane","Cyclohexane","Benzene","Ethylene"],a:2,e:"Aromatic hydrocarbons are based on the benzene ring structure."},
+{q:"Alkyl halides are hydrocarbons in which one or more hydrogen atoms are replaced by a:",o:["Metal atom","Halogen atom","Nitrogen atom","Sulfur atom"],a:1,e:"Alkyl halides have hydrogen replaced by a halogen atom."},
+{q:"Alcohols contain which functional group?",o:["−NH₂","−COOH","−OH","–CHO"],a:2,e:"Alcohols contain the hydroxyl (−OH) functional group."},
+{q:"Amines are organic compounds that contain:",o:["An oxygen atom","A nitrogen atom","A sulfur atom","A halogen atom"],a:1,e:"Amines contain a nitrogen atom."},
+{q:"A carbonyl group consists of:",o:["Carbon double-bonded to nitrogen","Carbon double-bonded to oxygen","Carbon single-bonded to oxygen","Carbon triple-bonded to nitrogen"],a:1,e:"A carbonyl group is carbon double-bonded to oxygen."},
+{q:"The process of metal corrosion is an example of:",o:["A synthesis reaction","A decomposition reaction","A redox reaction","An acid-base reaction"],a:2,e:"Metal corrosion is a redox reaction."},
+{q:"Which of the following is an aromatic hydrocarbon?",o:["Methane","Propane","Benzene","Ethyne"],a:2,e:"Benzene is the classic aromatic hydrocarbon."},
+{q:"The simplest alkane is:",o:["Ethane","Methane","Propane","Butane"],a:1,e:"Methane (CH₄) is the simplest alkane."},
+{q:"In electrolysis, the electrode where reduction occurs is called the:",o:["Anode","Cathode","Salt bridge","Electrolyte"],a:1,e:"Reduction occurs at the cathode."},
+{q:"Ethers are organic compounds in which an oxygen atom is bonded to:",o:["Two hydrogen atoms","Two carbon atoms","One carbon and one hydrogen","One nitrogen and one carbon"],a:1,e:"In ethers, an oxygen atom is bonded to two carbon atoms."}
+];
+
+const CHEM_TF = [
+{s:"Oxidation is the loss of electrons.",a:true,e:"Correct — oxidation = loss of electrons."},
+{s:"The oxidizing agent is the substance that gets oxidized in a redox reaction.",a:false,e:"The oxidizing agent gets REDUCED (it causes oxidation in another substance)."},
+{s:"A voltaic cell uses electrical energy to produce a chemical change.",a:false,e:"A voltaic cell does the opposite: it produces electrical energy from a chemical change."},
+{s:"Reduction and oxidation always happen at the same time in a redox reaction.",a:true,e:"Redox reactions always involve both processes together."},
+{s:"Alkanes are saturated hydrocarbons because they contain only single bonds.",a:true,e:"Correct — alkanes are saturated with only C–C single bonds."},
+{s:"Alkenes and alkynes are considered unsaturated hydrocarbons.",a:true,e:"Correct — they contain double/triple bonds, making them unsaturated."},
+{s:"All hydrocarbons contain at least one oxygen atom.",a:false,e:"Hydrocarbons contain ONLY carbon and hydrogen — no oxygen."},
+{s:"Isomers have the same molecular formula but different structural arrangements.",a:true,e:"Correct — that is the definition of isomers."},
+{s:"Benzene is the basic structure of aromatic hydrocarbons.",a:true,e:"Correct — aromatic hydrocarbons are based on the benzene ring."},
+{s:"Alcohols contain a −NH₂ functional group.",a:false,e:"Alcohols contain −OH (hydroxyl), not −NH₂ (that's an amine)."},
+{s:"Electrolysis can be used to split water into hydrogen and oxygen gas.",a:true,e:"Correct — this is a classic electrolysis example."},
+{s:"A carbonyl group is a carbon atom double-bonded to an oxygen atom.",a:true,e:"Correct — that defines the carbonyl group."},
+{s:"Metal corrosion is an example of a redox reaction.",a:true,e:"Correct — metals lose electrons (oxidation) to oxygen/water."},
+{s:"Amines contain a nitrogen atom in their structure.",a:true,e:"Correct — nitrogen defines an amine."},
+{s:"The anode in an electrochemical cell is where reduction takes place.",a:false,e:"The anode is where OXIDATION takes place; reduction happens at the cathode."}
+];
+
+const CHEM_MATCH = [
+{l:"Oxidation",r:"Loss of electrons",e:"Oxidation = loss of electrons."},
+{l:"Reduction",r:"Gain of electrons",e:"Reduction = gain of electrons."},
+{l:"Voltaic cell",r:"Converts chemical energy to electrical energy",e:"A voltaic cell generates electricity from a spontaneous chemical reaction."},
+{l:"Electrolysis",r:"Uses electrical energy to force a chemical reaction",e:"Electrolysis drives a non-spontaneous reaction using electrical energy."},
+{l:"Alkane",r:"Saturated hydrocarbon with only single bonds",e:"Alkanes contain only C–C single bonds."},
+{l:"Alkene",r:"Hydrocarbon with at least one double bond",e:"Alkenes contain at least one C=C double bond."},
+{l:"Isomers",r:"Compounds with same formula, different structure",e:"Isomers share a molecular formula but differ structurally."},
+{l:"Alcohol",r:"Organic compound containing −OH group",e:"Alcohols are defined by the hydroxyl group."},
+{l:"Amine",r:"Organic compound containing nitrogen",e:"Amines contain a nitrogen atom."},
+{l:"Anode",r:"Electrode where oxidation occurs",e:"Oxidation happens at the anode."}
+];
+
+const ENG_MCQ = [
+{q:"What is significant about a meal of a burger, fries, soda, and sundae?",o:["It is a perfectly balanced meal","It lacks real nourishment and is linked to addictive eating","It contains mostly vegetables","It has no sugar at all"],a:1,e:"This fast-food meal lacks real nourishment and is associated with addictive eating behaviors."},
+{q:"What were the results of the first 2015 study?",o:["Natural foods were hardest to control","Processed foods were hardest to control","No food caused cravings","All foods were equally addictive"],a:1,e:"Participants had the most trouble controlling their eating of processed foods."},
+{q:"How are processed foods defined?",o:["Foods grown without pesticides","Foods changed from natural states with added fat/sugar","Foods that are always healthy","Foods eaten raw"],a:1,e:"Processed foods have been changed from natural states with added fat or sugar."},
+{q:"Why are refined carbohydrates problematic for the body?",o:["They lower blood sugar","They are rapidly absorbed, spiking blood sugar","They have no effect on the body","They take days to digest"],a:1,e:"Refined carbs are rapidly absorbed, causing blood sugar spikes."},
+{q:"How do addictive foods affect the brain?",o:["They reduce dopamine and increase self-control","They release dopamine and reduce self-control activity","They have no effect on brain chemistry","They only affect taste buds"],a:1,e:"Addictive foods release dopamine; cravings areas increase while self-control areas decrease."},
+{q:"What type of foods were found to be the most addictive-like?",o:["Natural vegetables","Highly processed foods","Plain grains","Plain rice"],a:1,e:"Highly processed foods were found to be the most addictive-like."},
+{q:"Which food was listed as one of the most problematic in the studies?",o:["Broccoli","Pizza","Cucumbers","Carrots"],a:1,e:"Pizza was one of the most problematic foods in the studies."},
+{q:"What does 'compulsive' mean in the text?",o:["Easy to control","Difficult to stop","Healthy behaviour","Boring"],a:1,e:"Compulsive means difficult to stop."},
+{q:"What chemical connected to pleasure was released by addictive foods?",o:["Calcium","Dopamine","Oxygen","Iron"],a:1,e:"Dopamine, the 'feel-good' chemical, was released."},
+{q:"What tool did researchers use to study the women's brains?",o:["X-ray","Ultrasound","MRI","CT scan"],a:2,e:"Researchers used MRI to study the participants' brains."},
+{q:"What does 'nourishment' mean?",o:["A type of exercise","Food and nutrients needed for health","A cooking tool","A type of medicine"],a:1,e:"Nourishment means food and nutrients needed for health."},
+{q:"Which word means 'a sudden increase'?",o:["Spike","Cravings","Dopamine","Nourishment"],a:0,e:"'Spike' means a sudden increase."},
+{q:"Which word describes something rich, delicious, and pleasing?",o:["Compulsive","Luscious","Nourishment","Spike"],a:1,e:"'Luscious' describes something rich and delicious."},
+{q:"What was the traditional role of women for many years?",o:["Working in factories","Staying at home and caring for the family","Becoming scientists","Leading governments"],a:1,e:"Traditionally, women stayed home and cared for the family."},
+{q:"Why did women begin working in more jobs during World War II?",o:["Men left jobs to fight in the war","Schools closed down","Women refused to stay home","Factories needed fewer workers"],a:0,e:"Men left their jobs to fight, so women filled those positions."},
+{q:"What field does STEM include?",o:["Sports and music","Science and technology","Farming and cooking","History and art"],a:1,e:"STEM stands for Science, Technology, Engineering, and Mathematics."},
+{q:"Who helped create one of the first computer programming languages?",o:["Katherine Johnson","Sabrina Pasterski","Grace Hopper","Mary Jackson"],a:2,e:"Grace Hopper helped create an early computer programming language."},
+{q:"What was the name of the programming language created by Grace Hopper?",o:["NASA","COBOL","WAVES","PYTHON"],a:1,e:"Grace Hopper helped create COBOL."},
+{q:"What did the women in Hidden Figures do for NASA?",o:["Designed airplanes only","Performed mathematical calculations","Built factories","Flew rockets"],a:1,e:"They performed mathematical calculations for NASA."},
+{q:"Which problem did Mary Jackson, Dorothy Vaughan, and Katherine Johnson face?",o:["Lack of education","Gender and racial discrimination","Fear of flying","Lack of interest in math"],a:1,e:"They faced gender and racial discrimination."},
+{q:"What is the main message of the text?",o:["Only men can succeed in STEM careers","Women should only work at home","Women can succeed in any field when given opportunities","STEM is too difficult for most people"],a:2,e:"The text's main message: women can succeed in any field given opportunity."},
+{q:"What does a thumbs-up mean in some African countries?",o:["Good luck","Excellent","Insult","Agreement"],a:2,e:"In some African countries, a thumbs-up can be considered an insult."},
+{q:"What does nodding the head mean in Greece and Turkey?",o:["Yes","No","Maybe","Hello"],a:1,e:"In Greece and Turkey, nodding can mean 'no'."},
+{q:"Why can cultural differences cause problems in business?",o:["They increase travel costs","They cause misunderstandings","They slow communication only","They change laws"],a:1,e:"Cultural differences can lead to misunderstandings in business."},
+{q:"What is usually expected when visiting a client's home?",o:["Nothing","A complaint","A small gift","A contract"],a:2,e:"A small gift is usually expected when visiting a client's home."},
+{q:"What might happen if a gift is too expensive?",o:["It becomes illegal","It may look like a bribe","It is ignored","It becomes rude"],a:1,e:"An overly expensive gift may look like a bribe."},
+{q:"Overall, international business is described as:",o:["Easy and simple","Boring","Both fascinating and challenging","Impossible"],a:2,e:"International business is described as both fascinating and challenging."}
+];
+
+const ENG_TF = [
+{s:"Highly processed foods were found to be more addictive than natural foods.",a:true,e:"Correct, per both 2015 studies referenced in the text."},
+{s:"Broccoli and cucumbers were rated as highly problematic foods.",a:false,e:"Natural vegetables like broccoli/cucumbers were rated as LEAST problematic."},
+{s:"Refined carbohydrates can cause blood sugar levels to spike quickly.",a:true,e:"Correct — refined carbs are rapidly absorbed."},
+{s:"The researchers found that addictive foods reduce dopamine in the brain.",a:false,e:"Addictive foods INCREASE dopamine release, not reduce it."},
+{s:"MRI studies showed that food cravings activate certain areas of the brain.",a:true,e:"Correct — MRI showed craving-related brain activity."},
+{s:"Women were always fully accepted in STEM careers without challenges.",a:false,e:"Women faced significant gender and racial discrimination in STEM."},
+{s:"Domestic work refers to tasks done in the home such as cooking and cleaning.",a:true,e:"Correct — that is the definition of domestic work."},
+{s:"Grace Hopper contributed to the development of computer programming languages.",a:true,e:"Correct — she helped create COBOL and a compiler."},
+{s:"Segregation means people of different groups are treated equally in all situations.",a:false,e:"Segregation means groups are kept SEPARATE/treated unequally, not equally."},
+{s:"Persevering means giving up easily when something becomes difficult.",a:false,e:"Persevering means continuing despite difficulty — the OPPOSITE of giving up."}
+];
+
+const ENG_GRAMMAR = [
+{q:"Outdoor activities ___ the best method.",o:["seems","seem"],a:1,e:"Plural subject 'activities' takes the plural verb 'seem'."},
+{q:"The total cost ___ hundreds of dollars more.",o:["was","were"],a:0,e:"Singular subject 'cost' takes the singular verb 'was'."},
+{q:"Exercising and dieting ___ a healthful way to live.",o:["remains","remain"],a:1,e:"Compound subject 'Exercising and dieting' takes the plural verb 'remain'."},
+{q:"Bill's best feature ___ his beautiful brown eyes.",o:["is","are"],a:0,e:"Subject is 'feature' (singular), so the verb is 'is'."},
+{q:"Your postcards from Hawaii ___ a welcome treat.",o:["was","were"],a:1,e:"Subject is 'postcards' (plural), so the verb is 'were'."},
+{q:"Here ___ the fliers about the founder's day celebration.",o:["is","are"],a:1,e:"True subject 'fliers' is plural, so the verb is 'are'."},
+{q:"Beside that bench ___ a stack of decorations.",o:["is","are"],a:0,e:"True subject 'a stack' is singular, so the verb is 'is'."},
+{q:"Folk, in addition to rock, ___ my favorite music.",o:["is","are"],a:0,e:"'In addition to' does not create a compound subject — 'Folk' stays singular."},
+{q:"Jupiter, plus Saturn, Uranus, and Neptune, ___ a gas planet.",o:["is","are"],a:0,e:"'Plus' does not create a compound subject — 'Jupiter' stays singular."},
+{q:"Many of the passengers ___ unhappy with coach service.",o:["is","are"],a:1,e:"'Many' is always plural, so the verb is 'are'."},
+{q:"Something in the basement ___ eaten the vegetables.",o:["has","have"],a:0,e:"'Something' is always singular, so the verb is 'has'."},
+{q:"One of the dogs ___ alone.",o:["hunt","hunts"],a:1,e:"'One' is always singular, so the verb is 'hunts'."}
+];
+
+/* ===================================================================
+   STATE
+=================================================================== */
+const state = {
+  math:{mcq:0,tf:0,match:0},
+  chem:{mcq:0,tf:0,match:0},
+  eng:{mcq:0,tf:0,grammar:0}
+};
+
+const PROGRESS_KEY = "g9_revision_progress";
+function loadProgress(){
+  try{
+    const raw = localStorageSafe('get');
+    if(raw) Object.assign(state, JSON.parse(raw));
+  }catch(e){}
+}
+function saveProgress(){
+  localStorageSafe('set', JSON.stringify(state));
+}
+// localStorage may be restricted in some sandboxed contexts; fail silently
+function localStorageSafe(op, val){
+  try{
+    if(op==='get') return window.localStorage.getItem(PROGRESS_KEY);
+    if(op==='set') window.localStorage.setItem(PROGRESS_KEY, val);
+  }catch(e){ return null; }
+}
+
+/* ===================================================================
+   NAVIGATION
+=================================================================== */
+function openSubject(subj){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.subject-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+subj).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+  document.querySelectorAll('.subject-page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').style.display='block';
+  updateMiniProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.section-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    const parent = tab.closest('.subject-page');
+    parent.querySelectorAll('.section-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    parent.querySelectorAll('.quiz-block').forEach(b=>b.classList.remove('active'));
+    document.getElementById(tab.dataset.target).classList.add('active');
+  });
+});
+
+function updateMiniProgress(){
+  const mathTotal = MATH_MCQ.length+MATH_TF.length+MATH_MATCH.length;
+  const mathDone = state.math.mcq+state.math.tf+state.math.match;
+  document.getElementById('mini-math').style.width = Math.round(mathDone/mathTotal*100)+'%';
+
+  const chemTotal = CHEM_MCQ.length+CHEM_TF.length+CHEM_MATCH.length;
+  const chemDone = state.chem.mcq+state.chem.tf+state.chem.match;
+  document.getElementById('mini-chem').style.width = Math.round(chemDone/chemTotal*100)+'%';
+
+  const engTotal = ENG_MCQ.length+ENG_TF.length+ENG_GRAMMAR.length;
+  const engDone = state.eng.mcq+state.eng.tf+state.eng.grammar;
+  document.getElementById('mini-eng').style.width = Math.round(engDone/engTotal*100)+'%';
+}
+
+/* ===================================================================
+   QUIZ ENGINE (MCQ style, shared by Math/Chem/Eng MCQ, Eng Grammar)
+=================================================================== */
+function buildMCQQuiz(containerId, data, subjKey, progKey, opts={}){
+  const container = document.getElementById(containerId);
+  let idx = 0;
+  let score = 0;
+  let answered = false;
+
+  function render(){
+    if(idx >= data.length){
+      renderResult();
+      return;
+    }
+    const item = data[idx];
+    answered = false;
+    const pct = Math.round((idx)/data.length*100);
+    container.innerHTML = `
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div class="score-pill">⭐ Score: ${score} / ${data.length}</div>
+      <div class="q-card">
+        <span class="q-num">Question ${idx+1} of ${data.length}</span>
+        <p class="q-text">${item.q}</p>
+        <div class="opt-list">
+          ${item.o.map((opt,i)=>`
+            <div class="opt" data-i="${i}">
+              <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+              <span>${opt}</span>
+            </div>`).join('')}
+        </div>
+        <div class="explain" id="explain-${containerId}">💡 ${item.e}</div>
+        <div class="nav-buttons">
+          <button class="nav-btn" id="prev-${containerId}" ${idx===0?'disabled':''}>⟵ Previous</button>
+          <button class="nav-btn" id="next-${containerId}" disabled>Next ⟶</button>
+        </div>
+      </div>
+    `;
+    const opts_ = container.querySelectorAll('.opt');
+    opts_.forEach(o=>{
+      o.addEventListener('click', ()=>{
+        if(answered) return;
+        answered = true;
+        const chosen = parseInt(o.dataset.i);
+        opts_.forEach(x=>x.classList.remove('selected'));
+        if(chosen === item.a){
+          o.classList.add('correct');
+          score++;
+          launchConfetti(o);
+        }else{
+          o.classList.add('wrong');
+          opts_[item.a].classList.add('correct');
+        }
+        document.getElementById('explain-'+containerId).classList.add('show');
+        document.getElementById('next-'+containerId).disabled = false;
+        if(progKey) { state[subjKey][progKey] = Math.max(state[subjKey][progKey]||0, idx+1); saveProgress(); }
+      });
+    });
+    document.getElementById('next-'+containerId).addEventListener('click', ()=>{ idx++; render(); });
+    if(idx>0){
+      document.getElementById('prev-'+containerId).addEventListener('click', ()=>{ idx--; render(); });
+    }
+  }
+
+  function renderResult(){
+    const pct = Math.round(score/data.length*100);
+    let emoji = '🌱', msg = "Keep practicing — you'll get there!";
+    if(pct>=90){emoji='🏆';msg='Outstanding! You are exam-ready!';}
+    else if(pct>=75){emoji='🌟';msg='Great job! Just a little more review.';}
+    else if(pct>=50){emoji='💪';msg='Good effort! Review the tricky ones.';}
+    container.innerHTML = `
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+      <div class="result-card">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-score">${score} / ${data.length}</div>
+        <p class="result-msg">${pct}% correct — ${msg}</p>
+        <button class="retry-btn" id="retry-${containerId}">🔄 Try Again</button>
+      </div>
+    `;
+    document.getElementById('retry-'+containerId).addEventListener('click', ()=>{
+      idx=0; score=0; render();
+    });
+  }
+
+  render();
+}
+
+/* ===================================================================
+   TRUE / FALSE ENGINE
+=================================================================== */
+function buildTFQuiz(containerId, data, subjKey, progKey){
+  const container = document.getElementById(containerId);
+  let idx = 0, score = 0, answered=false;
+
+  function render(){
+    if(idx>=data.length){ renderResult(); return; }
+    const item = data[idx];
+    answered=false;
+    const pct = Math.round(idx/data.length*100);
+    container.innerHTML = `
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div class="score-pill">⭐ Score: ${score} / ${data.length}</div>
+      <div class="q-card">
+        <span class="q-num">Statement ${idx+1} of ${data.length}</span>
+        <p class="q-text">${item.s}</p>
+        <div class="tf-row">
+          <div class="tf-btn" data-v="true">✅ True</div>
+          <div class="tf-btn" data-v="false">❌ False</div>
+        </div>
+        <div class="explain" id="explain-${containerId}">💡 ${item.e}</div>
+        <div class="nav-buttons">
+          <button class="nav-btn" id="prev-${containerId}" ${idx===0?'disabled':''}>⟵ Previous</button>
+          <button class="nav-btn" id="next-${containerId}" disabled>Next ⟶</button>
+        </div>
+      </div>
+    `;
+    const btns = container.querySelectorAll('.tf-btn');
+    btns.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        if(answered) return;
+        answered=true;
+        const val = b.dataset.v === 'true';
+        if(val === item.a){
+          b.classList.add('correct'); score++; launchConfetti(b);
+        }else{
+          b.classList.add('wrong');
+          btns.forEach(x=>{ if((x.dataset.v==='true')===item.a) x.classList.add('correct'); });
+        }
+        document.getElementById('explain-'+containerId).classList.add('show');
+        document.getElementById('next-'+containerId).disabled=false;
+        if(progKey){ state[subjKey][progKey]=Math.max(state[subjKey][progKey]||0, idx+1); saveProgress(); }
+      });
+    });
+    document.getElementById('next-'+containerId).addEventListener('click', ()=>{ idx++; render(); });
+    if(idx>0) document.getElementById('prev-'+containerId).addEventListener('click', ()=>{ idx--; render(); });
+  }
+
+  function renderResult(){
+    const pct = Math.round(score/data.length*100);
+    let emoji='🌱', msg="Keep practicing — you'll get there!";
+    if(pct>=90){emoji='🏆';msg='Outstanding! You are exam-ready!';}
+    else if(pct>=75){emoji='🌟';msg='Great job! Just a little more review.';}
+    else if(pct>=50){emoji='💪';msg='Good effort! Review the tricky ones.';}
+    container.innerHTML = `
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+      <div class="result-card">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-score">${score} / ${data.length}</div>
+        <p class="result-msg">${pct}% correct — ${msg}</p>
+        <button class="retry-btn" id="retry-${containerId}">🔄 Try Again</button>
+      </div>`;
+    document.getElementById('retry-'+containerId).addEventListener('click', ()=>{ idx=0;score=0;render(); });
+  }
+  render();
+}
+
+/* ===================================================================
+   MATCHING ENGINE
+=================================================================== */
+function buildMatchQuiz(containerId, data, subjKey, progKey){
+  const container = document.getElementById(containerId);
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  const lefts = data.map((d,i)=>({text:d.l, i}));
+  const rights = shuffle(data.map((d,i)=>({text:d.r, i})));
+  let pickedLeft = null;
+  let matchedCount = 0;
+  let wrongTries = 0;
+
+  function render(){
+    container.innerHTML = `
+      <div class="score-pill">🔗 Matched: ${matchedCount} / ${data.length}</div>
+      <div class="q-card">
+        <p class="q-text">Tap an item in Column A, then tap its match in Column B.</p>
+        <div class="match-grid" id="left-${containerId}">
+          ${lefts.map(l=>`<div class="match-item" data-i="${l.i}">${l.text}</div>`).join('')}
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="match-grid" id="right-${containerId}">
+          ${rights.map(r=>`<div class="match-item" data-i="${r.i}">${r.text}</div>`).join('')}
+        </div>
+      </div>
+      <div class="explain" id="explain-${containerId}"></div>
+    `;
+
+    const leftEls = container.querySelectorAll('#left-'+containerId+' .match-item');
+    const rightEls = container.querySelectorAll('#right-'+containerId+' .match-item');
+
+    leftEls.forEach(el=>{
+      el.addEventListener('click', ()=>{
+        if(el.classList.contains('matched-correct')) return;
+        leftEls.forEach(x=>x.classList.remove('picked'));
+        el.classList.add('picked');
+        pickedLeft = el;
+      });
+    });
+
+    rightEls.forEach(el=>{
+      el.addEventListener('click', ()=>{
+        if(!pickedLeft) return;
+        if(el.classList.contains('matched-correct')) return;
+        const li = parseInt(pickedLeft.dataset.i);
+        const ri = parseInt(el.dataset.i);
+        if(li === ri){
+          pickedLeft.classList.remove('picked');
+          pickedLeft.classList.add('matched-correct');
+          el.classList.add('matched-correct');
+          matchedCount++;
+          launchConfetti(el);
+          document.querySelector('.score-pill').textContent = `🔗 Matched: ${matchedCount} / ${data.length}`;
+          pickedLeft = null;
+          if(progKey){ state[subjKey][progKey]=Math.max(state[subjKey][progKey]||0, matchedCount); saveProgress(); }
+          if(matchedCount === data.length){
+            setTimeout(renderDone, 500);
+          }
+        }else{
+          el.classList.add('matched-wrong');
+          pickedLeft.classList.add('matched-wrong');
+          wrongTries++;
+          setTimeout(()=>{
+            el.classList.remove('matched-wrong');
+            pickedLeft.classList.remove('matched-wrong','picked');
+            pickedLeft=null;
+          }, 600);
+        }
+      });
+    });
+  }
+
+  function renderDone(){
+    container.innerHTML = `
+      <div class="result-card">
+        <div class="result-emoji">🎉</div>
+        <div class="result-score">${data.length} / ${data.length}</div>
+        <p class="result-msg">All matched! ${wrongTries===0?'Perfect run, no mistakes!':'Nice work — '+wrongTries+' retr'+(wrongTries===1?'y':'ies')+' along the way.'}</p>
+        <button class="retry-btn" id="retry-${containerId}">🔄 Shuffle &amp; Try Again</button>
+      </div>`;
+    document.getElementById('retry-'+containerId).addEventListener('click', ()=>{
+      matchedCount=0; wrongTries=0; pickedLeft=null;
+      const newRights = shuffle(data.map((d,i)=>({text:d.r,i})));
+      rights.length=0; rights.push(...newRights);
+      render();
+    });
+  }
+
+  render();
+}
+
+/* ===================================================================
+   CONFETTI
+=================================================================== */
+function launchConfetti(originEl){
+  const colors = ['#ff6fb5','#8a6fff','#2ecc71','#ffc94d','#2193b0'];
+  const rect = originEl.getBoundingClientRect();
+  for(let i=0;i<14;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.left = (rect.left + rect.width/2 + (Math.random()*60-30))+'px';
+    c.style.top = (rect.top)+'px';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (1+Math.random()*0.8)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 2000);
+  }
+}
+
+/* ===================================================================
+   INIT
+=================================================================== */
+loadProgress();
+updateMiniProgress();
+
+buildMCQQuiz('math-mcq', MATH_MCQ, 'math', 'mcq');
+buildTFQuiz('math-tf', MATH_TF, 'math', 'tf');
+buildMatchQuiz('math-match', MATH_MATCH, 'math', 'match');
+
+buildMCQQuiz('chem-mcq', CHEM_MCQ, 'chem', 'mcq');
+buildTFQuiz('chem-tf', CHEM_TF, 'chem', 'tf');
+buildMatchQuiz('chem-match', CHEM_MATCH, 'chem', 'match');
+
+buildMCQQuiz('eng-mcq', ENG_MCQ, 'eng', 'mcq');
+buildTFQuiz('eng-tf', ENG_TF, 'eng', 'tf');
+buildMCQQuiz('eng-grammar', ENG_GRAMMAR.map(g=>({q:g.q,o:g.o,a:g.a,e:g.e})), 'eng', 'grammar');
+
+</script>
+</body>
+</html>
